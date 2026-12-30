@@ -1,0 +1,87 @@
+name: Publish to Chrome Web Store
+
+# Builds the extension zip and submits it to the Chrome Web Store.
+# Runs when a version tag is pushed (git tag v1.4.0 && git push --tags) or
+# when triggered manually from the Actions tab.
+#
+# Required repository secrets (Settings → Secrets and variables → Actions):
+#   CWS_EXTENSION_ID    - The Chrome Web Store item id (32-char string).
+#   CWS_CLIENT_ID       - OAuth 2.0 client id (Google Cloud Console).
+#   CWS_CLIENT_SECRET   - OAuth 2.0 client secret.
+#   CWS_REFRESH_TOKEN   - Refresh token from scripts/get-cws-refresh-token.cjs.
+#
+# See docs/chrome-store-auto-upload.md for one-time setup.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Also submit for public review after upload"
+        required: true
+        default: "true"
+        type: choice
+        options: ["true", "false"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Read manifest version
+        id: version
+        run: |
+          VERSION=$(node -p "require('./manifest.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Building Alba v$VERSION"
+
+      - name: Build extension zip
+        run: node scripts/build.cjs
+
+      - name: Confirm zip exists
+        run: |
+          test -f dist/alba-extension.zip
+          ls -lh dist/alba-extension.zip
+
+      - name: Upload to Chrome Web Store
+        env:
+          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+        run: |
+          npx --yes chrome-webstore-upload-cli@3 upload \
+            --source dist/alba-extension.zip \
+            --extension-id "$CWS_EXTENSION_ID" \
+            --client-id "$CWS_CLIENT_ID" \
+            --client-secret "$CWS_CLIENT_SECRET" \
+            --refresh-token "$CWS_REFRESH_TOKEN"
+
+      - name: Submit for review
+        if: ${{ github.event_name == 'push' || github.event.inputs.publish == 'true' }}
+        env:
+          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+        run: |
+          npx --yes chrome-webstore-upload-cli@3 publish \
+            --extension-id "$CWS_EXTENSION_ID" \
+            --client-id "$CWS_CLIENT_ID" \
+            --client-secret "$CWS_CLIENT_SECRET" \
+            --refresh-token "$CWS_REFRESH_TOKEN"
+
+      - name: Done
+        run: echo "Submitted Alba v${{ steps.version.outputs.version }} for Chrome Web Store review."
