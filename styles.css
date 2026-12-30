@@ -1,77 +1,174 @@
+/* =========================================================================
+   Alba — visual system
+   Design tokens, components, and host-site overlays.
+   All selectors are namespaced under .alba-theme / alba-* classes to avoid
+   leaking into host chat UIs.
+   ========================================================================= */
+
+/* ---------- Tokens: Light (default) ---------- */
 .alba-theme {
-  --alba-sage: #6aa484;
-  --alba-sage-dark: #4f866b;
-  --alba-charcoal: #1f2b27;
-  --alba-text: #1f2b27;
-  --alba-text-muted: #5a6a63;
-  --alba-cream: rgba(252, 252, 250, 0.92);
-  --alba-border: rgba(31, 43, 39, 0.12);
-  --alba-shadow: 0 8px 24px rgba(19, 26, 23, 0.15);
-  --alba-font: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-  --alba-surface: rgba(255, 255, 255, 0.85);
-  --alba-surface-muted: rgba(255, 255, 255, 0.65);
-  --alba-surface-soft: rgba(255, 255, 255, 0.7);
+  /* Typography */
+  --alba-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --alba-font-feat: "cv02", "cv03", "cv04", "cv11", "ss01";
+
+  /* Core palette */
+  --alba-sage: #4a7c59;
+  --alba-sage-dark: #335740;
+  --alba-sage-ink: #1f3a2a;
+  --alba-sage-soft: rgba(74, 124, 89, 0.10);
+  --alba-sage-border: rgba(74, 124, 89, 0.22);
+  --alba-accent: #c47a2c;         /* warm complementary for "savings" */
+  --alba-accent-soft: rgba(196, 122, 44, 0.12);
+  --alba-charcoal: #182019;
+
+  /* Surfaces */
+  --alba-bg: #fbfaf7;
+  --alba-cream: rgba(252, 251, 247, 0.96);
+  --alba-surface: rgba(255, 255, 255, 0.88);
   --alba-surface-strong: #ffffff;
-  --alba-pill-bg: rgba(255, 255, 255, 0.85);
+  --alba-surface-muted: rgba(247, 246, 242, 0.92);
+  --alba-surface-soft: rgba(255, 255, 255, 0.72);
+  --alba-pill-bg: rgba(255, 255, 255, 0.92);
   --alba-control-bg: #ffffff;
+
+  /* Text */
+  --alba-text: #1a2219;
+  --alba-text-muted: #5b6760;
+  --alba-text-dim: #8a938d;
+  --alba-text-on-primary: #ffffff;
+
+  /* Borders */
+  --alba-border: rgba(24, 32, 25, 0.10);
+  --alba-border-strong: rgba(24, 32, 25, 0.16);
+
+  /* Shadows (layered, soft) */
+  --alba-shadow-xs: 0 1px 2px rgba(15, 25, 20, 0.06);
+  --alba-shadow-sm: 0 2px 6px rgba(15, 25, 20, 0.08), 0 1px 2px rgba(15, 25, 20, 0.04);
+  --alba-shadow-md: 0 8px 20px rgba(15, 25, 20, 0.10), 0 2px 6px rgba(15, 25, 20, 0.05);
+  --alba-shadow-lg: 0 24px 48px rgba(15, 25, 20, 0.16), 0 6px 14px rgba(15, 25, 20, 0.06);
+  --alba-shadow: var(--alba-shadow-md);
+
+  /* Radii */
+  --alba-radius-xs: 6px;
+  --alba-radius-sm: 10px;
+  --alba-radius-md: 14px;
+  --alba-radius-lg: 20px;
+  --alba-radius-pill: 999px;
+
+  /* Motion */
+  --alba-ease: cubic-bezier(0.22, 0.8, 0.26, 1);
+  --alba-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ---------- Tokens: Dark ---------- */
 .alba-theme[data-alba-theme="dark"] {
-  --alba-sage: #8bd8b5;
-  --alba-sage-dark: #5ca284;
-  --alba-charcoal: #0f1a17;
-  --alba-text: #f3faf4;
-  --alba-text-muted: rgba(243, 250, 244, 0.75);
-  --alba-cream: rgba(18, 25, 22, 0.94);
-  --alba-border: rgba(232, 247, 240, 0.22);
-  --alba-shadow: 0 18px 32px rgba(0, 0, 0, 0.55);
-  --alba-surface: rgba(30, 42, 36, 0.92);
-  --alba-surface-muted: rgba(255, 255, 255, 0.07);
-  --alba-surface-soft: rgba(255, 255, 255, 0.12);
-  --alba-surface-strong: rgba(40, 55, 49, 0.98);
-  --alba-pill-bg: rgba(40, 55, 49, 0.9);
-  --alba-control-bg: rgba(40, 55, 49, 0.98);
+  --alba-sage: #86c49b;
+  --alba-sage-dark: #a9d7ba;
+  --alba-sage-ink: #c7e3d0;
+  --alba-sage-soft: rgba(134, 196, 155, 0.14);
+  --alba-sage-border: rgba(134, 196, 155, 0.28);
+  --alba-accent: #e8a86a;
+  --alba-accent-soft: rgba(232, 168, 106, 0.16);
+  --alba-charcoal: #e8ede9;
+
+  --alba-bg: #0d1210;
+  --alba-cream: rgba(20, 27, 22, 0.94);
+  --alba-surface: rgba(28, 36, 30, 0.92);
+  --alba-surface-strong: #1c241e;
+  --alba-surface-muted: rgba(16, 22, 18, 0.9);
+  --alba-surface-soft: rgba(255, 255, 255, 0.06);
+  --alba-pill-bg: rgba(28, 36, 30, 0.9);
+  --alba-control-bg: #1c241e;
+
+  --alba-text: #e8ede9;
+  --alba-text-muted: #9ba69f;
+  --alba-text-dim: #6b746e;
+  --alba-text-on-primary: #0d1210;
+
+  --alba-border: rgba(232, 237, 233, 0.12);
+  --alba-border-strong: rgba(232, 237, 233, 0.22);
+
+  --alba-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --alba-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --alba-shadow-md: 0 10px 24px rgba(0, 0, 0, 0.55), 0 3px 8px rgba(0, 0, 0, 0.35);
+  --alba-shadow-lg: 0 28px 54px rgba(0, 0, 0, 0.6), 0 8px 18px rgba(0, 0, 0, 0.35);
+  --alba-shadow: var(--alba-shadow-md);
 }
 
+/* ---------- Tokens: Contrast ---------- */
 .alba-theme[data-alba-theme="contrast"] {
-  --alba-sage: #1fbba6;
-  --alba-sage-dark: #0d6f62;
-  --alba-charcoal: #0e1f2c;
-  --alba-text: #0e1f2c;
-  --alba-text-muted: #14384d;
-  --alba-cream: #fdfbef;
-  --alba-border: rgba(14, 31, 44, 0.25);
-  --alba-shadow: 0 12px 28px rgba(20, 32, 41, 0.25);
+  --alba-sage: #0e7c5b;
+  --alba-sage-dark: #0a5540;
+  --alba-sage-ink: #053b2d;
+  --alba-sage-soft: rgba(14, 124, 91, 0.14);
+  --alba-sage-border: rgba(14, 124, 91, 0.35);
+  --alba-accent: #a0431a;
+  --alba-accent-soft: rgba(160, 67, 26, 0.14);
+  --alba-charcoal: #0a1612;
+
+  --alba-bg: #fdfcf6;
+  --alba-cream: #fdfcf6;
   --alba-surface: #ffffff;
-  --alba-surface-muted: #f1f5ff;
-  --alba-surface-soft: rgba(255, 255, 255, 0.95);
   --alba-surface-strong: #ffffff;
+  --alba-surface-muted: #f1efe5;
+  --alba-surface-soft: #ffffff;
   --alba-pill-bg: #ffffff;
   --alba-control-bg: #ffffff;
+
+  --alba-text: #0a1612;
+  --alba-text-muted: #1b2e26;
+  --alba-text-dim: #40554b;
+  --alba-text-on-primary: #ffffff;
+
+  --alba-border: rgba(10, 22, 18, 0.26);
+  --alba-border-strong: rgba(10, 22, 18, 0.42);
+
+  --alba-shadow-xs: 0 1px 2px rgba(10, 22, 18, 0.14);
+  --alba-shadow-sm: 0 2px 6px rgba(10, 22, 18, 0.16), 0 1px 2px rgba(10, 22, 18, 0.12);
+  --alba-shadow-md: 0 8px 20px rgba(10, 22, 18, 0.20), 0 2px 6px rgba(10, 22, 18, 0.14);
+  --alba-shadow-lg: 0 24px 48px rgba(10, 22, 18, 0.25), 0 6px 14px rgba(10, 22, 18, 0.14);
 }
 
+/* =========================================================================
+   Impact pill (shown under assistant messages)
+   ========================================================================= */
 .alba-impact-label {
   font-family: var(--alba-font);
+  font-feature-settings: "tnum" 1, "cv11" 1;
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
-  margin-top: 8px;
+  padding: 4px 10px 4px 8px;
+  margin-top: 10px;
   margin-left: auto;
   align-self: flex-end;
-  border-radius: 999px;
+  border-radius: var(--alba-radius-pill);
   background: var(--alba-pill-bg);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--alba-border);
+  box-shadow: var(--alba-shadow-xs);
   color: var(--alba-text);
-  font-size: 12px;
+  font-size: 11.5px;
+  line-height: 1;
+  letter-spacing: 0.01em;
   cursor: default;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-.alba-widget-totals:hover {
-  text-decoration: underline;
+.alba-impact-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--alba-sage);
+  box-shadow: 0 0 0 2px var(--alba-sage-soft);
+  flex-shrink: 0;
 }
 
+/* =========================================================================
+   Tooltip
+   ========================================================================= */
 .alba-tooltip-host {
   position: relative;
 }
@@ -80,19 +177,21 @@
   opacity: 0;
   visibility: hidden;
   position: absolute;
-  bottom: 120%;
+  bottom: calc(100% + 8px);
   right: 0;
-  transform: translateY(6px);
-  background: var(--alba-cream);
-  border-radius: 12px;
-  padding: 8px 10px;
-  width: 220px;
-  box-shadow: var(--alba-shadow);
-  transition: opacity 100ms ease, transform 100ms ease;
+  transform: translateY(4px);
+  background: var(--alba-surface-strong);
+  color: var(--alba-text);
+  border-radius: var(--alba-radius-sm);
+  padding: 10px 12px;
+  width: 240px;
+  box-shadow: var(--alba-shadow-md);
+  transition: opacity 120ms var(--alba-ease), transform 120ms var(--alba-ease);
   border: 1px solid var(--alba-border);
   font-size: 11px;
-  line-height: 1.3;
+  line-height: 1.45;
   z-index: 2147483647;
+  pointer-events: none;
 }
 
 .alba-tooltip-host:hover .alba-tooltip,
@@ -100,23 +199,30 @@
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+  pointer-events: auto;
 }
 
+/* =========================================================================
+   Optimizer bar — above the composer on each site
+   ========================================================================= */
 .alba-optimizer-bar {
   font-family: var(--alba-font) !important;
+  font-feature-settings: "tnum" 1, "cv11" 1;
   display: flex !important;
-  justify-content: space-between !important;
   align-items: center !important;
-  gap: 12px !important;
-  padding: 6px 10px !important;
-  margin-top: 6px !important;
-  background: var(--alba-sage) !important;
-  border: 1px solid rgba(0, 0, 0, 0.08) !important;
-  border-radius: 12px !important;
-  backdrop-filter: blur(8px);
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 8px 10px 8px 12px !important;
+  margin: 8px 0 0 !important;
+  background: var(--alba-surface) !important;
+  border: 1px solid var(--alba-border) !important;
+  border-radius: var(--alba-radius-md) !important;
+  box-shadow: var(--alba-shadow-xs) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   font-size: 12px !important;
-  color: #fff !important;
-  min-height: 32px !important;
+  color: var(--alba-text) !important;
+  min-height: 36px !important;
   height: auto !important;
   position: relative !important;
   z-index: 1000 !important;
@@ -127,17 +233,69 @@
   opacity: 1 !important;
   visibility: visible !important;
   pointer-events: auto !important;
+  transition: border-color 120ms var(--alba-ease), box-shadow 120ms var(--alba-ease);
 }
 
+.alba-optimizer-bar:hover {
+  border-color: var(--alba-border-strong) !important;
+  box-shadow: var(--alba-shadow-sm) !important;
+}
+
+/* Left-side mark: brand dot + ALBA wordmark */
+.alba-optimizer-mark {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  flex-shrink: 0 !important;
+  color: var(--alba-text-muted) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  padding-right: 8px !important;
+  border-right: 1px solid var(--alba-border) !important;
+}
+
+.alba-optimizer-mark::before {
+  content: "" !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: var(--alba-sage) !important;
+  box-shadow: 0 0 0 3px var(--alba-sage-soft) !important;
+  flex-shrink: 0 !important;
+}
+
+/* Middle: stat preview */
+.alba-optimizer-preview {
+  font-weight: 500 !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font-size: 12px !important;
+  color: var(--alba-text-muted) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Right: CTA */
 .alba-optimizer-action {
   border: none !important;
-  border-radius: 999px !important;
-  padding: 4px 14px !important;
-  background: var(--alba-charcoal) !important;
-  color: #fff !important;
-  font-size: 12px !important;
+  border-radius: var(--alba-radius-pill) !important;
+  padding: 6px 14px !important;
+  background: var(--alba-sage) !important;
+  color: var(--alba-text-on-primary) !important;
+  font-family: var(--alba-font) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
   cursor: pointer !important;
-  transition: background 120ms ease, transform 120ms ease;
+  transition: background 120ms var(--alba-ease), transform 120ms var(--alba-ease),
+    box-shadow 120ms var(--alba-ease) !important;
+  box-shadow: 0 1px 2px rgba(15, 25, 20, 0.14) !important;
   pointer-events: auto !important;
   opacity: 1 !important;
   visibility: visible !important;
@@ -145,307 +303,51 @@
   z-index: 1001 !important;
   flex-shrink: 0 !important;
   white-space: nowrap !important;
-}
-
-.alba-optimizer-action:disabled {
-  background: rgba(31, 43, 39, 0.4);
-  cursor: not-allowed;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  line-height: 1 !important;
 }
 
 .alba-optimizer-action:hover:not(:disabled) {
-  background: #131b17;
-  transform: translateY(-1px);
+  background: var(--alba-sage-dark) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 10px rgba(74, 124, 89, 0.28) !important;
 }
 
-.alba-optimizer-panel {
-  position: fixed;
-  inset: auto 24px 24px auto;
-  width: min(420px, calc(100vw - 32px));
-  max-height: 80vh;
-  overflow: auto;
-  background: var(--alba-cream);
-  border-radius: 18px;
-  box-shadow: var(--alba-shadow);
-  padding: 20px;
-  z-index: 2147483647;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  border: 1px solid var(--alba-border);
+.alba-optimizer-action:active:not(:disabled) {
+  transform: translateY(0) !important;
+  box-shadow: 0 1px 2px rgba(15, 25, 20, 0.2) !important;
 }
 
-.alba-panel-header {
-  font-weight: 600;
-  font-size: 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.alba-optimizer-action:disabled {
+  background: var(--alba-surface-muted) !important;
+  color: var(--alba-text-dim) !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
 }
 
-.alba-panel-close {
-  border: none;
-  background: transparent;
-  font-size: 18px;
-  line-height: 1;
-  cursor: pointer;
-  color: var(--alba-text);
+.alba-optimizer-action::before {
+  content: "" !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: currentColor !important;
+  opacity: 0.85 !important;
 }
 
-.alba-panel-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.alba-prompt-block {
-  background: var(--alba-surface-muted);
-  border-radius: 14px;
-  border: 1px solid var(--alba-border);
-  padding: 10px;
-  position: relative;
-  overflow: hidden;
-}
-
-.alba-prompt-block.alba-loading::after {
-  content: 'Fetching suggestion...';
-  position: absolute;
-  inset: 0;
-  backdrop-filter: blur(2px);
-  background: var(--alba-surface-soft);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  color: var(--alba-sage-dark);
-}
-
-.alba-block-label {
-  font-size: 12px;
-  color: var(--alba-sage-dark);
-  margin-bottom: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.alba-block-content {
-  font-size: 13px;
-  color: var(--alba-text);
-  white-space: pre-wrap;
-}
-
-.alba-panel-stats {
-  font-size: 12px;
-  color: var(--alba-text);
-  padding: 8px 10px;
-  background: rgba(106, 164, 132, 0.12);
-  border-radius: 12px;
-}
-
-.alba-panel-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.alba-panel-actions button {
-  border: 1px solid var(--alba-border);
-  border-radius: 999px;
-  padding: 6px 14px;
-  background: var(--alba-surface-strong);
-  cursor: pointer;
-  font-size: 12px;
-}
-
-.alba-panel-actions .alba-primary {
-  background: var(--alba-sage);
-  color: #fff;
-  border-color: transparent;
-}
-
-.alba-widget {
-  position: fixed;
-  bottom: 16px;
-  right: 16px;
-  font-family: var(--alba-font);
-  z-index: 2147483646;
-}
-
-.alba-widget-toggle {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: none;
-  background: transparent;
-  color: var(--alba-text);
-  font-weight: 600;
-  box-shadow: var(--alba-shadow);
-  cursor: pointer;
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-}
-
-.alba-widget-logo {
-  width: 60%;
-  height: 60%;
-  object-fit: contain;
-  pointer-events: none;
-}
-
-.alba-widget-toggle::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(var(--alba-sage) calc(var(--alba-progress, 0) * 360deg), rgba(106, 164, 132, 0.2) 0);
-  z-index: -2;
-}
-
-.alba-widget-toggle::after {
-  content: '';
-  position: absolute;
-  inset: 6px;
-  border-radius: 50%;
-  background: var(--alba-cream);
-  z-index: -1;
-}
-
-.alba-widget-card {
-  margin-top: 8px;
-  padding: 14px;
-  border-radius: 16px;
-  background: var(--alba-cream);
-  box-shadow: var(--alba-shadow);
-  width: 240px;
-  border: 1px solid var(--alba-border);
-  display: none;
-}
-
-.alba-widget-tabs {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-  background: var(--alba-surface-muted);
-  padding: 4px;
-  border-radius: 999px;
-  border: 1px solid var(--alba-border);
-}
-
-.alba-widget-tab {
-  flex: 1;
-  border: none;
-  border-radius: 999px;
-  padding: 6px 10px;
-  font-size: 12px;
-  cursor: pointer;
-  background: transparent;
-  color: var(--alba-text);
-  transition: all 120ms ease;
-}
-
-.alba-widget-tab.alba-active {
-  background: var(--alba-sage);
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-}
-
-.alba-widget.alba-open .alba-widget-card {
-  display: block;
-}
-
-.alba-widget-totals {
-  font-size: 13px;
-  line-height: 1.4;
-  margin-bottom: 8px;
-}
-
-.alba-widget-totals-line {
-  display: inline-block;
-  margin-top: 4px;
-  padding: 2px 0;
-}
-
-.alba-widget-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
-.alba-widget-summary-link {
-  border: none;
-  background: rgba(106, 164, 132, 0.15);
-  color: var(--alba-sage-dark);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 2px 10px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: transform 100ms ease, background 120ms ease;
-}
-
-.alba-widget-summary-link:hover {
-  background: rgba(106, 164, 132, 0.3);
-  transform: translateY(-1px);
-}
-
-.alba-widget-comparison {
-  font-size: 12px;
-  color: var(--alba-sage-dark);
-  margin-bottom: 10px;
-}
-
-.alba-widget-delta {
-  font-size: 12px;
-  color: var(--alba-text);
-  margin-bottom: 10px;
-}
-
-.alba-widget-actions {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.alba-widget-actions button {
-  flex: 1;
-  border-radius: 999px;
-  border: 1px solid var(--alba-border);
-  background: var(--alba-surface-strong);
-  padding: 6px 0;
-  cursor: pointer;
-  font-size: 12px;
-}
-
-.alba-optimizer-preview {
-  font-weight: 500 !important;
-  flex: 1 !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  white-space: nowrap !important;
-  min-width: 0 !important;
-  font-size: 12px !important;
-  color: #fff !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-
-/* Inline suggestion styles (Grammarly-like) */
+/* =========================================================================
+   Inline suggestion card (shown below the bar after Optimize)
+   ========================================================================= */
 .alba-inline-suggestion {
   font-family: var(--alba-font) !important;
-  background: linear-gradient(135deg, rgba(106, 164, 132, 0.08) 0%, rgba(106, 164, 132, 0.12) 100%) !important;
-  border: 1px solid var(--alba-sage) !important;
-  border-radius: 14px !important;
-  padding: 12px !important;
-  margin-top: 8px !important;
-  margin-bottom: 8px !important;
-  box-shadow: 0 2px 8px rgba(106, 164, 132, 0.15) !important;
-  animation: alba-slide-in 0.3s ease-out;
+  background: var(--alba-surface-strong) !important;
+  border: 1px solid var(--alba-sage-border) !important;
+  border-radius: var(--alba-radius-md) !important;
+  padding: 14px !important;
+  margin: 8px 0 !important;
+  box-shadow: var(--alba-shadow-sm) !important;
+  animation: alba-slide-in 220ms var(--alba-ease-out);
   position: relative !important;
   z-index: 1002 !important;
   width: 100% !important;
@@ -457,113 +359,379 @@
   pointer-events: auto !important;
 }
 
+.alba-inline-suggestion::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 14px !important;
+  right: 14px !important;
+  height: 2px !important;
+  border-radius: 0 0 2px 2px !important;
+  background: linear-gradient(90deg, var(--alba-sage), var(--alba-accent)) !important;
+  opacity: 0.8 !important;
+}
+
 @keyframes alba-slide-in {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 .alba-suggestion-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-  gap: 8px;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 10px !important;
+  gap: 10px !important;
 }
 
 .alba-suggestion-badge {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--alba-sage-dark);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  color: var(--alba-sage-dark) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.alba-suggestion-badge::before {
+  content: "" !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: var(--alba-sage) !important;
+  box-shadow: 0 0 0 3px var(--alba-sage-soft) !important;
 }
 
 .alba-suggestion-savings {
-  font-size: 11px;
-  color: var(--alba-sage-dark);
-  background: var(--alba-surface-muted);
-  padding: 3px 8px;
-  border-radius: 999px;
-  font-weight: 500;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  color: var(--alba-accent) !important;
+  background: var(--alba-accent-soft) !important;
+  padding: 4px 10px !important;
+  border-radius: var(--alba-radius-pill) !important;
+  letter-spacing: 0.01em !important;
 }
 
 .alba-suggestion-content {
-  background: var(--alba-surface);
-  border-radius: 10px;
-  padding: 10px;
-  font-size: 13px;
-  color: var(--alba-text);
-  line-height: 1.5;
-  margin-bottom: 10px;
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  border: 1px solid rgba(106, 164, 132, 0.2);
+  background: var(--alba-surface-muted) !important;
+  border-radius: var(--alba-radius-sm) !important;
+  padding: 12px !important;
+  font-size: 13px !important;
+  color: var(--alba-text) !important;
+  line-height: 1.55 !important;
+  margin-bottom: 12px !important;
+  white-space: pre-wrap !important;
+  word-wrap: break-word !important;
+  border: 1px solid var(--alba-border) !important;
+  font-feature-settings: "ss01" 1;
 }
 
 .alba-suggestion-impact {
-  font-size: 13px;
-  color: var(--alba-text);
-  line-height: 1.5;
-  margin-bottom: 10px;
+  font-size: 11.5px !important;
+  color: var(--alba-text-muted) !important;
+  line-height: 1.5 !important;
+  margin-bottom: 12px !important;
+  font-feature-settings: "tnum" 1;
 }
 
 .alba-suggestion-impact div + div {
-  margin-top: 4px;
+  margin-top: 4px !important;
 }
 
 .alba-suggestion-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
 }
 
 .alba-suggestion-btn {
-  border: 1px solid var(--alba-border) !important;
-  border-radius: 999px !important;
-  padding: 6px 16px !important;
+  border: 1px solid var(--alba-border-strong) !important;
+  border-radius: var(--alba-radius-pill) !important;
+  padding: 7px 16px !important;
   font-size: 12px !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   cursor: pointer !important;
-  transition: all 150ms ease;
+  transition: all 150ms var(--alba-ease);
   font-family: var(--alba-font) !important;
   pointer-events: auto !important;
   opacity: 1 !important;
   visibility: visible !important;
+  line-height: 1 !important;
 }
 
 .alba-suggestion-dismiss {
-  background: var(--alba-surface-strong);
-  color: var(--alba-text);
+  background: transparent !important;
+  color: var(--alba-text-muted) !important;
+  border-color: var(--alba-border) !important;
 }
 
 .alba-suggestion-dismiss:hover {
-  background: var(--alba-surface-muted);
+  background: var(--alba-surface-muted) !important;
+  color: var(--alba-text) !important;
 }
 
 .alba-suggestion-accept {
-  background: var(--alba-sage);
-  color: #fff;
-  border-color: var(--alba-sage);
+  background: var(--alba-sage) !important;
+  color: var(--alba-text-on-primary) !important;
+  border-color: var(--alba-sage) !important;
+  box-shadow: 0 1px 2px rgba(15, 25, 20, 0.14) !important;
 }
 
 .alba-suggestion-accept:hover {
-  background: var(--alba-sage-dark);
-  border-color: var(--alba-sage-dark);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(106, 164, 132, 0.3);
+  background: var(--alba-sage-dark) !important;
+  border-color: var(--alba-sage-dark) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 10px rgba(74, 124, 89, 0.28) !important;
 }
 
+/* =========================================================================
+   Floating widget
+   ========================================================================= */
+.alba-widget {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-family: var(--alba-font);
+  z-index: 2147483646;
+}
+
+.alba-widget-toggle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--alba-border);
+  background: var(--alba-surface-strong);
+  color: var(--alba-text);
+  box-shadow: var(--alba-shadow-md);
+  cursor: pointer;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 160ms var(--alba-ease), box-shadow 160ms var(--alba-ease);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.alba-widget-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--alba-shadow-lg);
+}
+
+.alba-widget-toggle:active {
+  transform: translateY(0);
+}
+
+.alba-widget-logo {
+  width: 54%;
+  height: 54%;
+  object-fit: contain;
+  pointer-events: none;
+  position: relative;
+  z-index: 1;
+}
+
+/* Progress ring — thin stroke instead of a loud conic pie */
+.alba-widget-toggle::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from -90deg,
+    var(--alba-sage) 0deg,
+    var(--alba-sage) calc(var(--alba-progress, 0) * 360deg),
+    var(--alba-sage-soft) calc(var(--alba-progress, 0) * 360deg),
+    var(--alba-sage-soft) 360deg
+  );
+  z-index: -2;
+  opacity: 0.9;
+  transition: opacity 180ms var(--alba-ease);
+}
+
+.alba-widget-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--alba-surface-strong);
+  z-index: -1;
+}
+
+/* The expandable card */
+.alba-widget-card {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  margin-top: 0;
+  padding: 16px;
+  border-radius: var(--alba-radius-lg);
+  background: var(--alba-surface-strong);
+  box-shadow: var(--alba-shadow-lg);
+  width: 280px;
+  border: 1px solid var(--alba-border);
+  display: none;
+  transform-origin: bottom right;
+  animation: alba-widget-in 220ms var(--alba-ease-out);
+}
+
+@keyframes alba-widget-in {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.alba-widget.alba-open .alba-widget-card {
+  display: block;
+}
+
+/* Segmented tabs */
+.alba-widget-tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 14px;
+  background: var(--alba-surface-muted);
+  padding: 3px;
+  border-radius: var(--alba-radius-sm);
+  border: 1px solid var(--alba-border);
+}
+
+.alba-widget-tab {
+  flex: 1;
+  border: none;
+  border-radius: calc(var(--alba-radius-sm) - 3px);
+  padding: 6px 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  background: transparent;
+  color: var(--alba-text-muted);
+  font-family: var(--alba-font);
+  transition: background 150ms var(--alba-ease), color 150ms var(--alba-ease),
+    box-shadow 150ms var(--alba-ease);
+  line-height: 1.2;
+}
+
+.alba-widget-tab:hover {
+  color: var(--alba-text);
+}
+
+.alba-widget-tab.alba-active {
+  background: var(--alba-surface-strong);
+  color: var(--alba-text);
+  box-shadow: var(--alba-shadow-xs);
+  font-weight: 600;
+}
+
+/* Totals block */
+.alba-widget-totals {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  color: var(--alba-text);
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+
+.alba-widget-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.alba-widget-heading strong {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--alba-text-muted);
+}
+
+.alba-widget-totals-line {
+  display: block;
+  padding: 10px 12px;
+  background: var(--alba-sage-soft);
+  border: 1px solid var(--alba-sage-border);
+  border-radius: var(--alba-radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--alba-sage-ink);
+}
+
+.alba-widget-summary-link {
+  border: 1px solid var(--alba-border);
+  background: var(--alba-surface-muted);
+  color: var(--alba-text-muted);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--alba-radius-pill);
+  cursor: pointer;
+  transition: all 120ms var(--alba-ease);
+  font-family: var(--alba-font);
+  line-height: 1.2;
+}
+
+.alba-widget-summary-link:hover {
+  background: var(--alba-sage-soft);
+  color: var(--alba-sage-dark);
+  border-color: var(--alba-sage-border);
+  transform: translateY(-1px);
+}
+
+.alba-widget-comparison {
+  font-size: 11.5px;
+  color: var(--alba-text-muted);
+  margin: 10px 0 4px;
+  line-height: 1.45;
+}
+
+.alba-widget-delta {
+  font-size: 11.5px;
+  color: var(--alba-text-dim);
+  margin-bottom: 14px;
+  font-feature-settings: "tnum" 1;
+}
+
+.alba-widget-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.alba-widget-actions button {
+  flex: 1;
+  border-radius: var(--alba-radius-pill);
+  border: 1px solid var(--alba-border-strong);
+  background: var(--alba-surface-strong);
+  color: var(--alba-text);
+  padding: 7px 0;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--alba-font);
+  transition: background 120ms var(--alba-ease), transform 120ms var(--alba-ease);
+}
+
+.alba-widget-actions button:hover {
+  background: var(--alba-surface-muted);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   Wrapped / summary overlay
+   ========================================================================= */
 .alba-wrapped-overlay {
   position: fixed;
   inset: 0;
   background: rgba(10, 14, 12, 0.65);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -574,19 +742,32 @@
 
 .alba-wrapped-overlay.alba-wrapped-visible {
   display: flex;
+  animation: alba-fade-in 180ms var(--alba-ease-out);
+}
+
+@keyframes alba-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 .alba-wrapped-shell {
-  width: min(520px, calc(100vw - 32px));
-  max-height: min(640px, calc(100vh - 48px));
+  width: min(540px, calc(100vw - 32px));
+  max-height: min(680px, calc(100vh - 48px));
   overflow-y: auto;
-  border-radius: 28px;
+  border-radius: 24px;
   padding: 28px;
-  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.15), rgba(0, 0, 0, 0.35)),
-    linear-gradient(135deg, #0f2027, #2c5364);
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.12), transparent 50%),
+    linear-gradient(135deg, #1b3a2e 0%, #0d1f18 100%);
   color: #fff;
   position: relative;
-  box-shadow: 0 35px 80px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+  animation: alba-wrapped-scale 260ms var(--alba-ease-out);
+}
+
+@keyframes alba-wrapped-scale {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
 }
 
 .alba-wrapped-close {
@@ -596,44 +777,53 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: none;
-  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
   color: #fff;
-  font-size: 20px;
+  font-size: 18px;
   cursor: pointer;
   backdrop-filter: blur(4px);
+  transition: background 120ms var(--alba-ease);
+  line-height: 1;
+}
+
+.alba-wrapped-close:hover {
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .alba-wrapped-body {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .alba-wrapped-head {
-  text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .alba-wrapped-title {
   font-size: 26px;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
+  margin: 0;
 }
 
 .alba-wrapped-subhead {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
 }
 
 .alba-wrapped-tagline {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.75);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
+  margin: 2px 0 0;
+  font-feature-settings: "tnum" 1;
 }
 
 .alba-wrapped-loading {
@@ -641,24 +831,24 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 14px;
   padding: 28px 0;
   text-align: center;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
 }
 
 .alba-wrapped-spinner {
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  border: 3px solid rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.18);
   border-top-color: #fff;
-  animation: alba-spin 1s linear infinite;
+  animation: alba-spin 900ms linear infinite;
 }
 
 @keyframes alba-spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
 .alba-wrapped-grid {
@@ -668,93 +858,106 @@
 }
 
 .alba-wrapped-card {
-  border-radius: 22px;
+  border-radius: 18px;
   padding: 18px;
-  background: var(--alba-wrapped-gradient, linear-gradient(135deg, #b24592, #f15f79));
-  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.35);
+  background: var(--alba-wrapped-gradient, linear-gradient(135deg, #2a6b4f 0%, #4a7c59 100%));
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
   display: flex;
   flex-direction: column;
   gap: 6px;
+  color: #fff;
 }
 
 .alba-wrapped-card-title {
   text-transform: uppercase;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.85);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 700;
+  margin: 0;
 }
 
 .alba-wrapped-card-stat {
   display: flex;
   align-items: baseline;
   gap: 6px;
+  margin: 2px 0 0;
 }
 
 .alba-wrapped-card-value {
   font-size: 28px;
   font-weight: 700;
+  letter-spacing: -0.015em;
+  font-feature-settings: "tnum" 1;
 }
 
 .alba-wrapped-card-label {
-  font-size: 13px;
+  font-size: 12px;
   color: rgba(255, 255, 255, 0.8);
 }
 
 .alba-wrapped-card-analogy {
   font-size: 14px;
-  line-height: 1.4;
+  line-height: 1.45;
   margin: 6px 0 0;
 }
 
 .alba-wrapped-card-tip {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.82);
+  margin: 2px 0 0;
 }
 
 .alba-wrapped-footer {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.78);
   display: flex;
   flex-direction: column;
   gap: 4px;
+  padding-top: 4px;
 }
 
 .alba-wrapped-footer p {
   font-weight: 600;
   margin: 0;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .alba-wrapped-error {
   text-align: center;
   padding: 20px;
-  border-radius: 20px;
-  background: rgba(0, 0, 0, 0.25);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.3);
   display: flex;
   flex-direction: column;
   gap: 12px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .alba-wrapped-retry {
-  border: none;
-  border-radius: 999px;
-  padding: 10px 20px;
-  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--alba-radius-pill);
+  padding: 9px 20px;
+  background: rgba(255, 255, 255, 0.14);
   color: #fff;
   cursor: pointer;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
+  font-size: 11px;
+  transition: background 120ms var(--alba-ease);
+  align-self: center;
 }
 
 .alba-wrapped-retry:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 @media (min-width: 540px) {
   .alba-wrapped-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
   .alba-wrapped-grid .alba-wrapped-card:first-child {
     grid-column: span 2;
   }
@@ -762,17 +965,31 @@
 
 @media (max-width: 768px) {
   .alba-impact-label {
-    width: 100%;
-    justify-content: center;
+    margin-left: 0;
+    width: auto;
   }
-
   .alba-widget {
-    right: 8px;
-    bottom: 8px;
+    right: 10px;
+    bottom: 10px;
   }
+  .alba-widget-card {
+    width: calc(100vw - 32px);
+    max-width: 320px;
+  }
+}
 
-  .alba-optimizer-panel {
-    inset: auto 12px 12px auto;
-    width: calc(100vw - 24px);
+@media (prefers-reduced-motion: reduce) {
+  .alba-inline-suggestion,
+  .alba-widget-card,
+  .alba-wrapped-overlay,
+  .alba-wrapped-shell {
+    animation: none !important;
+  }
+  .alba-optimizer-action:hover:not(:disabled),
+  .alba-suggestion-accept:hover,
+  .alba-widget-toggle:hover,
+  .alba-widget-actions button:hover,
+  .alba-widget-summary-link:hover {
+    transform: none !important;
   }
 }
