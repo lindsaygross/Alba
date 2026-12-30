@@ -92,8 +92,8 @@
     const totals = totalsMap[todayKey] || { Wh: 0, gCO2: 0, waterMl: 0 };
     const tooltipCopy = formatTotalsTooltip(totals);
     settingsEls.totals.innerHTML = `
-      <span class="alba-tooltip-host">
-        ${totals.Wh.toFixed(2)} Wh | ${totals.gCO2.toFixed(2)} g CO2 | ${totals.waterMl.toFixed(0)} mL
+      <span class="alba-popup-today-pill alba-tooltip-host">
+        ${totals.Wh.toFixed(2)} Wh \u00B7 ${totals.gCO2.toFixed(2)} g CO\u2082 \u00B7 ${totals.waterMl.toFixed(0)} mL
         <span class="alba-tooltip">${tooltipCopy}</span>
       </span>`;
     settingsEls.comparison.textContent = formatComparison(totals.Wh);

@@ -77,6 +77,98 @@
         'div[class*="answer"]',
         'div[data-testid="assistant-response"]'
       ]
+    },
+    {
+      id: 'copilot',
+      hostPattern: /^copilot\.microsoft\.com$/,
+      promptSelectors: [
+        'textarea#userInput',
+        'textarea[data-testid="composer-input"]',
+        'textarea[placeholder*="Message"]',
+        'textarea[placeholder*="Ask"]',
+        'div[contenteditable="true"][role="textbox"]',
+        'textarea',
+        'div[contenteditable="true"]'
+      ],
+      sendButtonSelectors: [
+        'button[aria-label*="Submit"]',
+        'button[aria-label*="Send"]',
+        'button[type="submit"]'
+      ],
+      assistantSelectors: [
+        'div[data-content="ai-message"]',
+        'div[data-author="bot"]',
+        'cib-message[source="bot"]',
+        'div[data-role="assistant"]',
+        'div[class*="assistant"]'
+      ]
+    },
+    {
+      id: 'grok',
+      hostPattern: /^(?:www\.)?grok\.com$/,
+      promptSelectors: [
+        'textarea[placeholder*="Ask"]',
+        'textarea[placeholder*="Grok"]',
+        'textarea[placeholder*="Message"]',
+        'div[contenteditable="true"][role="textbox"]',
+        'textarea',
+        'div[contenteditable="true"]'
+      ],
+      sendButtonSelectors: [
+        'button[type="submit"]',
+        'button[aria-label*="Send"]',
+        'button[aria-label*="Submit"]'
+      ],
+      assistantSelectors: [
+        'div[data-testid="message"][data-role="assistant"]',
+        'div[data-message-author-role="assistant"]',
+        'div[class*="assistant"]',
+        'div[class*="response-content"]'
+      ]
+    },
+    {
+      id: 'deepseek',
+      hostPattern: /^chat\.deepseek\.com$/,
+      promptSelectors: [
+        'textarea#chat-input',
+        'textarea[placeholder*="Message"]',
+        'textarea[placeholder*="Send a message"]',
+        'div[contenteditable="true"][role="textbox"]',
+        'textarea',
+        'div[contenteditable="true"]'
+      ],
+      sendButtonSelectors: [
+        'div[role="button"][aria-disabled]',
+        'button[aria-label*="Send"]',
+        'button[type="submit"]'
+      ],
+      assistantSelectors: [
+        'div[class*="markdown"]',
+        'div[class*="assistant"]',
+        'div[data-role="assistant"]'
+      ]
+    },
+    {
+      id: 'meta',
+      hostPattern: /^(?:www\.)?meta\.ai$/,
+      promptSelectors: [
+        'textarea[placeholder*="Ask Meta"]',
+        'textarea[placeholder*="Message"]',
+        'textarea[placeholder*="Ask"]',
+        'textarea',
+        'div[contenteditable="true"][role="textbox"]',
+        'div[contenteditable="true"]'
+      ],
+      sendButtonSelectors: [
+        'div[role="button"][aria-label*="Send"]',
+        'button[aria-label*="Send"]',
+        'button[type="submit"]'
+      ],
+      assistantSelectors: [
+        'div[data-ad-preview="message"]',
+        'div[class*="assistant"]',
+        'div[data-role="assistant"]'
+      ]
     }
   ];
 
@@ -283,6 +375,7 @@
       host: editableTarget,
       input: editableTarget,
       container: document.createElement('div'),
+      mark: document.createElement('span'),
       optimizeButton: document.createElement('button'),
       previewText: document.createElement('span'),
       inlineSuggestion: null,
@@ -293,8 +386,12 @@
 
     controller.container.className = 'alba-optimizer-bar';
     applyTheme(controller.container);
+
+    controller.mark.className = 'alba-optimizer-mark';
+    controller.mark.textContent = 'Alba';
+
     controller.previewText.className = 'alba-optimizer-preview';
-    controller.previewText.textContent = 'Alba';
+    controller.previewText.textContent = 'Draft a prompt to see its estimated footprint';
 
     controller.optimizeButton.className = 'alba-optimizer-action';
     controller.optimizeButton.type = 'button';
@@ -307,6 +404,7 @@
       handleOptimizeClick(controller);
     });
 
+    controller.container.appendChild(controller.mark);
     controller.container.appendChild(controller.previewText);
     controller.container.appendChild(controller.optimizeButton);
 
@@ -451,12 +549,12 @@
     const header = document.createElement('div');
     header.className = 'alba-suggestion-header';
     header.innerHTML = `
-      <span class="alba-suggestion-badge">${source === 'remote' ? 'Optimized' : 'Quick Optimization'}</span>
+      <span class="alba-suggestion-badge">${source === 'remote' ? 'Suggested rewrite' : 'Quick trim'}</span>
       <span class="alba-suggestion-savings">
         ${
           percentSavings > 0
-            ? `Reduced Footprint ${percentSavings.toFixed(0)}%`
-            : 'Optimized'
+            ? `Saves ~${percentSavings.toFixed(0)}%`
+            : 'Tighter'
         }
       </span>
     `;
@@ -521,7 +619,7 @@
   function updatePromptEstimate(controller) {
     const text = (getInputText(controller.input) || '').trim();
     if (!text) {
-      controller.previewText.textContent = 'Alba';
+      controller.previewText.textContent = 'Draft a prompt to see its estimated footprint';
       controller.lastEstimate = null;
       return;
     }
@@ -540,7 +638,7 @@
     const estimate = estimateImpact(estimateConfig);
     if (!estimate) {
       controller.lastEstimate = null;
-      controller.previewText.textContent = 'Alba';
+      controller.previewText.textContent = 'Draft a prompt to see its estimated footprint';
     } else {
       controller.lastEstimate = estimate;
       controller.previewText.textContent = formatImpactLine(estimate);
@@ -632,11 +730,13 @@
     const pill = document.createElement('div');
     pill.className = 'alba-impact-label alba-tooltip-host';
     applyTheme(pill);
-    pill.textContent = `${estimate.icon || 'eco'} ${estimate.Wh.toFixed(2)} Wh | ${estimate.gCO2.toFixed(2)} g CO2 | ${estimate.waterMl.toFixed(0)} mL`;
+    const label = document.createElement('span');
+    label.textContent = `${estimate.Wh.toFixed(2)} Wh \u00B7 ${estimate.gCO2.toFixed(2)} g CO\u2082 \u00B7 ${estimate.waterMl.toFixed(0)} mL`;
+    pill.appendChild(label);
 
     const tooltip = document.createElement('div');
     tooltip.className = 'alba-tooltip';
-    tooltip.textContent = 'Estimated locally from message size + public benchmarks. Actual values vary.';
+    tooltip.textContent = 'Estimated locally from message size and public benchmarks. Actual values vary.';
     pill.appendChild(tooltip);
 
     element.appendChild(pill);
@@ -707,13 +807,13 @@
     todayTab.type = 'button';
     todayTab.className = 'alba-widget-tab';
     todayTab.dataset.tab = 'today';
-    todayTab.textContent = "Today's Impact";
+    todayTab.textContent = 'Today';
 
     const chatTab = document.createElement('button');
     chatTab.type = 'button';
     chatTab.className = 'alba-widget-tab';
     chatTab.dataset.tab = 'chat';
-    chatTab.textContent = 'This Chat';
+    chatTab.textContent = 'This chat';
 
     tabs.appendChild(todayTab);
     tabs.appendChild(chatTab);
@@ -797,11 +897,11 @@
     const activeTab = state.widget.activeTab || 'today';
     const chatStats = getChatStats();
     const displayTotals = activeTab === 'chat' ? chatStats.totals : todayTotals;
-    const heading = activeTab === 'chat' ? 'This Chat' : "Today's Totals";
+    const heading = activeTab === 'chat' ? 'This conversation' : "Today's footprint";
     const tooltipCopy = formatTotalsTooltip(displayTotals);
     const summaryToggle =
       activeTab === 'today'
-        ? '<button type="button" class="alba-widget-summary-link" aria-label="Open Spotify-style summary">Summary</button>'
+        ? '<button type="button" class="alba-widget-summary-link" aria-label="Open your daily impact summary">Summary</button>'
         : '';
     state.widget.totalsEl.innerHTML =
       `<div class="alba-widget-heading">
@@ -809,7 +909,7 @@
          ${summaryToggle}
        </div>
        <div class="alba-widget-totals-line alba-tooltip-host">
-         ${displayTotals.Wh.toFixed(2)} Wh | ${displayTotals.gCO2.toFixed(2)} g CO2 | ${displayTotals.waterMl.toFixed(0)} mL
+         ${displayTotals.Wh.toFixed(2)} Wh \u00B7 ${displayTotals.gCO2.toFixed(2)} g CO\u2082 \u00B7 ${displayTotals.waterMl.toFixed(0)} mL
          <div class="alba-tooltip">${tooltipCopy}</div>
        </div>`;
     if (activeTab === 'today') {
@@ -1291,18 +1391,18 @@
   }
 
   function formatImpactLine(estimate) {
-    if (!estimate) return 'Alba';
-    return `Estimated Impact: ⚡${estimate.Wh.toFixed(3)} Wh | 🌎 ${estimate.gCO2.toFixed(3)} g CO2 | 💧 ${estimate.waterMl.toFixed(3)} mL H2O`;
+    if (!estimate) return 'Draft a prompt to see its estimated footprint';
+    return `Est. ${estimate.Wh.toFixed(3)} Wh · ${estimate.gCO2.toFixed(3)} g CO\u2082 · ${estimate.waterMl.toFixed(1)} mL`;
   }
 
   function formatOriginal(estimate) {
-    if (!estimate) return 'Alba';
-    return `Original Impact: ⚡${estimate.Wh.toFixed(3)} Wh | 🌎 ${estimate.gCO2.toFixed(3)} g CO2 | 💧 ${estimate.waterMl.toFixed(3)} mL H2O`;
+    if (!estimate) return '';
+    return `Original: ${estimate.Wh.toFixed(3)} Wh · ${estimate.gCO2.toFixed(3)} g CO\u2082 · ${estimate.waterMl.toFixed(1)} mL`;
   }
 
   function formatOptimized(estimate) {
-    if (!estimate) return 'Alba';
-    return `Optimized Impact: ⚡${estimate.Wh.toFixed(3)} Wh | 🌎 ${estimate.gCO2.toFixed(3)} g CO2 | 💧 ${estimate.waterMl.toFixed(3)} mL H2O`;
+    if (!estimate) return '';
+    return `Optimized: ${estimate.Wh.toFixed(3)} Wh · ${estimate.gCO2.toFixed(3)} g CO\u2082 · ${estimate.waterMl.toFixed(1)} mL`;
   }
   
 
